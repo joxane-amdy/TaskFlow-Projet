@@ -19,11 +19,7 @@ const STEPS = [
   { num: '3', title: 'Accomplissez plus', desc: 'Filtrez, cochez, suivez votre avancement et célébrez vos victoires.' },
 ];
 
-const TESTIMONIALS = [
-  { name: 'Sophie M.', role: 'Designer freelance', text: 'TaskFlow a transformé ma façon de m\'organiser. Simple, efficace, et agréable à utiliser.' },
-  { name: 'Lucas D.', role: 'Étudiant en informatique', text: 'Enfin un gestionnaire de tâches sans fioritures. J\'adore la propreté de l\'interface.' },
-  { name: 'Amina K.', role: 'Chef de projet', text: 'Je recommande TaskFlow à toute mon équipe. Prise en main immédiate et suivi parfait.' },
-];
+
 
 export const Landing: React.FC = () => {
   const navigate = useNavigate();
@@ -154,46 +150,7 @@ export const Landing: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* ── TESTIMONIALS ── */}
-      <section className="py-20 px-6 bg-white dark:bg-slate-900">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 block mb-2">Témoignages</span>
-            <h2 className="text-4xl font-extrabold text-slate-900 dark:text-white">Ce qu'ils en pensent</h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map(t => (
-              <div key={t.name} className="p-6 rounded-2xl border border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
-                <div className="flex gap-0.5 mb-3">
-                  {[...Array(5)].map((_, i) => <span key={i} className="text-amber-400 text-sm">★</span>)}
-                </div>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4 italic">"{t.text}"</p>
-                <div>
-                  <p className="font-bold text-slate-800 dark:text-white text-sm">{t.name}</p>
-                  <p className="text-xs text-slate-400">{t.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA BANNER ── */}
-      <section className="py-16 px-6 bg-emerald-600">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-extrabold text-white mb-3">Prêt à vous organiser ?</h2>
-          <p className="text-emerald-100 mb-7">Rejoignez des milliers d'utilisateurs qui accomplissent plus chaque jour.</p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Button size="lg" className="bg-white text-emerald-700 hover:bg-emerald-50 focus:ring-white" onClick={() => navigate('/register')}>
-              Créer un compte gratuit →
-            </Button>
-            <Button variant="ghost" size="lg" className="text-white border-2 border-white/30 hover:bg-white/10" onClick={() => navigate('/login')}>
-              Se connecter
-            </Button>
-          </div>
-        </div>
-      </section>
+     
 
       <Footer />
     </div>
