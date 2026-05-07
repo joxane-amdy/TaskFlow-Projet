@@ -160,10 +160,12 @@ export function useAuth() {
 
   // ── Logout ─────────────────────────────────────────────────────────────────
   const logout = useCallback(() => {
-    localStorage.removeItem(SESSION_KEY);
-    setState({ user: null, isAuthenticated: false, isLoading: false });
-    setNotifications([]);
-  }, []);
+  // On supprime uniquement la session, PAS les tâches
+  // Les tâches restent sous la clé taskflow_tasks_v2_{userId}
+  localStorage.removeItem(SESSION_KEY);
+  setState({ user: null, isAuthenticated: false, isLoading: false });
+  setNotifications([]);
+}, []);
 
   // ── Reset password (check email exists) ───────────────────────────────────
   const resetPassword = useCallback(async (email: string): Promise<{ ok: boolean; error?: string }> => {

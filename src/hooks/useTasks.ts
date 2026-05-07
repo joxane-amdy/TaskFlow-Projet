@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import { Task, TaskFilters, TaskStats, TaskMember, HistoryEntry } from '../types/task';
 
 // Tasks are stored per user: taskflow_tasks_v2_{userId}
@@ -84,13 +84,13 @@ function load(userId?: string): Task[] {
   try {
     const key = getStorageKey(userId);
     const raw = localStorage.getItem(key);
-    // Also try migrating from old shared key if user has no tasks yet
-    if (!raw) {
+    if (raw !== null) return JSON.parse(raw);
+    if (!userId) {
       const legacy = localStorage.getItem('taskflow_tasks_v2');
       return legacy ? JSON.parse(legacy) : SEED;
     }
-    return JSON.parse(raw);
-  } catch { return SEED; }
+    return []; // nouvel utilisateur → liste vide
+  } catch { return []; }
 }
 
 function save(tasks: Task[], userId?: string) {
@@ -108,9 +108,14 @@ export function useTasks(userId?: string, authUser?: { id: string; firstName: st
     : CURRENT_USER;
   const [filters, setFilters] = useState<TaskFilters>(DEFAULT_FILTERS);
 
-  const update = useCallback((fn: (t: Task[]) => Task[]) => {
-    setTasks(prev => { const next = fn(prev); save(next, userId); return next; });
-  }, []);
+  useEffect(() => {
+  setTasks(load(userId));
+  setFilters(DEFAULT_FILTERS);
+}, [userId]);
+
+const update = useCallback((fn: (t: Task[]) => Task[]) => {
+  setTasks(prev => { const next = fn(prev); save(next, userId); return next; });
+}, [userId]);
 
   const addTask = useCallback((data: Omit<Task, 'id' | 'createdAt' | 'completed' | 'members' | 'history'>) => {
     const t: Task = {
