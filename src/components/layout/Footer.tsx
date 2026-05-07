@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
           </div>
           <span className="font-bold text-white">Task<span className="text-emerald-400">Flow</span></span>
         </button>
-        <p className="text-sm">© 2024 TaskFlow. Tous droits réservés.</p>
+        <p className="text-sm">© 2026 TaskFlow. Tous droits réservés.</p>
         <div className="flex gap-5 text-sm">
           {['Confidentialité', 'CGU', 'Contact'].map(l => (
             <a key={l} href="#" className="hover:text-white transition-colors">{l}</a>
